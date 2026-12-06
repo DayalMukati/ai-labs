@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **When** | Day 2, 11:35–12:05 (20 minutes hands-on, then a 10-minute team exercise) |
+| **When** | Day 2 (20 minutes hands-on, then a 10-minute team exercise) |
 | **Lab file** | `labs/05-safety-and-evaluation.ts`, run with `npm run lab5 -- <step>` |
 | **Files used** | `data/invoice_01.png`, `data/claim_note_injection.png`, `data/id_card_sample.png`, `data/ground_truth.json` |
 | **Needs** | Nothing extra: `tesseract.js` and its English language file come with `npm install` |
