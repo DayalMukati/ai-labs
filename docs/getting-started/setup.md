@@ -1,6 +1,6 @@
 # Setup (do this before Day 1)
 
-**Time:** about 15 minutes, plus downloads. **When:** before Tue 8 December, on good Wi-Fi.
+**Time:** about 15 minutes, plus downloads. **When:** before Day 1, on good Wi-Fi.
 
 By the end of this page, `npm run lab0` prints a green tick for every check.
 
