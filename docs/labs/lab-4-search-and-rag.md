@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **When** | Day 2, 10:50–11:20 (30 minutes, hands-on) |
+| **When** | Day 2 (30 minutes, hands-on) |
 | **Lab file** | `labs/04-search-and-rag.ts`, run with `npm run lab4 -- <step>` |
 | **Files used** | `data/images/` (10 pictures), `data/invoice_03_rotated.jpg`, `data/policy_handbook.pdf` |
 
