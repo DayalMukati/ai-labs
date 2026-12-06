@@ -1,0 +1,48 @@
+name: Publish site
+
+# Builds docs.dayalmukati.com from home/ and docs/ with MkDocs Material (see site/build.py)
+# and publishes it with GitHub Pages. Runs on every push to main and after a guide zip is unpacked.
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Unpack guide zip"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "mkdocs>=1.6,<2" "mkdocs-material>=9.5,<10"
+      - run: python site/build.py
+      - run: mkdocs build --strict -f _build/mkdocs.yml
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
