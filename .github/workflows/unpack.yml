@@ -1,0 +1,36 @@
+name: Unpack guide zip
+
+# Upload a new participant-guide zip to the repo root and this workflow
+# replaces docs/ and .gitbook.yaml with its contents, then deletes the zip.
+# GitBook Git Sync then picks up the change.
+
+on:
+  push:
+    paths: ["*.zip"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the newest zip
+        run: |
+          set -euo pipefail
+          zip="$(ls -t *.zip | head -n 1)"
+          rm -rf /tmp/guide && mkdir -p /tmp/guide
+          unzip -q "$zip" -d /tmp/guide
+          test -f /tmp/guide/.gitbook.yaml
+          test -f /tmp/guide/docs/SUMMARY.md
+          rm -rf docs
+          cp -r /tmp/guide/docs docs
+          cp /tmp/guide/.gitbook.yaml .gitbook.yaml
+          rm -f *.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack $zip" || echo "Nothing to commit"
+          git push
