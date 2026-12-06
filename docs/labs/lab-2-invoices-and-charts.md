@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **When** | Day 1, 11:40–12:05 (25 minutes, hands-on) |
+| **When** | Day 1 (25 minutes, hands-on) |
 | **Lab file** | `labs/02-invoices-and-charts.ts`, run with `npm run lab2 -- <step>` |
 | **Files used** | `data/invoice_01.png`, `data/invoice_02.png`, `data/invoice_03_rotated.jpg`, `data/chart_revenue.png` |
 
