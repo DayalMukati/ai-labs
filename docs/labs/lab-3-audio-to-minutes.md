@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **When** | Day 1, 12:30–12:58 (about 30 minutes, hands-on) |
+| **When** | Day 1 (about 30 minutes, hands-on) |
 | **Lab file** | `labs/03-audio-to-minutes.ts`, run with `npm run lab3 -- <step>` |
 | **Files used** | `data/meeting.wav` (or your own recording), `data/meeting_script.txt` |
 
