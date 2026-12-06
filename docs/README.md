@@ -2,8 +2,6 @@
 
 Welcome! Over two mornings you will build AI applications that **read** documents, **listen** to audio, **find** things across images and PDFs, and **protect** themselves against mistakes and misuse. On Day 2 you'll **combine** all of it into one assistant.
 
-**Dates:** Tue 8 and Wed 9 December 2026, 10:30–13:00 both days.
-
 ## What you'll build
 
 | Lab | You build | Everyday version |
@@ -17,7 +15,7 @@ Welcome! Over two mornings you will build AI applications that **read** document
 
 ## How to use this guide
 
-1. **Before 8 December**, finish [Setup](getting-started/setup.md). It takes about 15 minutes and downloads about 1 GB, so do it on good Wi-Fi.
+1. **Before Day 1**, finish [Setup](getting-started/setup.md). It takes about 15 minutes and downloads about 1 GB, so do it on good Wi-Fi.
 2. **During each lab**, keep this guide open next to your terminal and code editor. Every step tells you:
    * **Do:** what to run
    * **You should see:** what a correct result looks like
