@@ -20,7 +20,7 @@ Every workshop here comes with a step-by-step lab guide. Each step tells you wha
 
 ## Workshops
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Multimodal AI</strong></td><td>Build AI apps that read documents, listen to audio, search images and PDFs, and guard against mistakes. Six hands-on labs in Node.js and TypeScript.</td><td>Tue 8 and Wed 9 December 2026, 10:30–13:00</td><td><a href="https://docs.dayalmukati.com/multimodal-ai">https://docs.dayalmukati.com/multimodal-ai</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Multimodal AI</strong></td><td>Build AI apps that read documents, listen to audio, search images and PDFs, and guard against mistakes. Six hands-on labs in Node.js and TypeScript.</td><td><a href="https://docs.dayalmukati.com/multimodal-ai">https://docs.dayalmukati.com/multimodal-ai</a></td></tr></tbody></table>
 
 ## Before your workshop
 
