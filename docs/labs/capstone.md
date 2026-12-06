@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **When** | Day 2, 12:10–13:00 |
+| **When** | Day 2 (about 50 minutes) |
 | **Timeline** | 8 min brief · 25 min build · 12 min demos (3 min per team) · 5 min wrap-up |
 | **Lab file** | `labs/06-capstone.ts`, run with `npm run capstone -- <step>` |
 | **Code** | `capstone/assistant.ts` (the baseline, about 140 lines), `capstone/app.ts` (optional web chat) |
