@@ -1,49 +1,54 @@
 # Troubleshooting
 
-Find your symptom, apply the fix, and run the step again. Always run `npm run ...` from the main `multimodal-ai-labs` folder.
+Find your symptom, apply the fix, and try again. Run every `npm run ...` command from the main `multimodal-assistant` folder.
 
-## Setup and environment
+> [!TIP]
+> Two places show errors: the **`npm start` terminal**, and the **skill chip** in the app (hover a red ⚠ chip for its message).
+
+## The app
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `node: command not found` | Node.js isn't installed, or the terminal was open before you installed it | Install the LTS version from nodejs.org, then open a new terminal |
-| `npm install` fails on `onnxruntime-node` | It tried to download an optional GPU add-on | Check `.npmrc` is in the folder (it contains `onnxruntime-node-install-cuda=skip`), then run `npm install` again |
-| `npm install` fails on `sharp` | A corporate proxy blocked its download | Run `npm install` on a hotspot, or ask IT to allow `github.com` downloads |
-| `'tsx' is not recognized` or `Cannot find module` | `npm install` didn't finish, or you're in the wrong folder | `cd` to the main folder and run `npm install` again |
-| `ENOENT: no such file or directory, data/...` | The command ran from inside `labs/` | `cd ..` back to the main folder |
-| Node version warning | Node older than 20 | Install Node 22 LTS |
+| The chip stays 🔒 after you saved | File name or folder is wrong | Hover the chip: it names the file it wants. The file must be in `skills/` and named exactly, e.g. `invoice-checks.ts`, not `invoice_checks.ts` |
+| The chip is red ⚠ | Your file has an error | Hover the chip or read the terminal. Usually a missing `}` or `)`, a typo in an import, or a step pasted in the wrong order. Compare with "Check your file" in the guide |
+| The chip turned green but the page doesn't show it | The page was loaded before the restart | Refresh the browser |
+| Nothing happens when you save | `npm start` was stopped | Run `npm start` again in the first terminal |
+| `EADDRINUSE` on `npm start` | The app is already running in another terminal | Use that one, or stop it with Ctrl+C. Or run on another port: `PORT=3001 npm start` (PowerShell: `$env:PORT=3001; npm start`) |
+| Codespaces: the page won't open | The port wasn't forwarded | Open the **PORTS** tab, find 3000, click the globe icon |
+| The library is empty again | The app restarts when you save a skill, and the library lives in memory | Add the sources again from the Library panel |
+| "View code" shows the wrong code | The function name changed | Keep the function names exactly as in the guide; the app looks them up by name |
 
 ## API keys and models
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `No API key found` | `.env` missing or key empty | Copy `.env.example` to `.env` and add one key. Check it isn't saved as `.env.txt` |
-| `401` or `authentication` error | Wrong or expired key | Check the key for typos or spaces; ask your trainer for a new one |
-| `404` or `model not found` | The default model name has changed | Set the current name in `.env` (`ANTHROPIC_MODEL=`, `GEMINI_MODEL=` or `OPENAI_MODEL=`); ask your trainer |
-| `429` or rate-limit errors | Too many calls at once on a shared key | Wait 30 seconds and run the step again |
-| `ZodError` from `askJson` | The model's JSON didn't match the schema twice | Run the step again; try a stronger model if it keeps happening |
+| `No API key` | `.env` missing or key empty | Copy `.env.example` to `.env` and add one key. Check it isn't saved as `.env.txt` |
+| `401` or `authentication` error | Wrong or expired key | Check for typos or spaces; ask your trainer for a new key |
+| `404` or `model not found` | The default model name has changed | Set the current name in `.env` (`ANTHROPIC_MODEL=`, `GEMINI_MODEL=` or `OPENAI_MODEL=`) and restart `npm start` |
+| `429` or rate-limit errors | Too many calls at once on a shared key | Wait 30 seconds and try again |
+| `ZodError` | The model's JSON didn't match the schema, even after one repair | Try again; if it keeps happening, check your schema against the guide |
 | The answer never changes | You're getting a saved answer | Change the prompt, delete `data/_cache`, or set `LLM_CACHE=0` in `.env` |
 
-## Downloads and network
+## Installs and downloads
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| Model download hangs or fails | Office network blocks `huggingface.co` | Use a phone hotspot and run `npm run lab0 -- 5` once |
-| Connection errors on every call | Office network blocks the provider's website | Ask IT to allow it, or use a hotspot |
-| The first Lab 4 step is slow | CLIP loading on your laptop's processor | Normal; it's faster on the next run |
+| `npm install` fails on `onnxruntime-node` | It tried to download a GPU add-on | Check `.npmrc` is in the folder, then run `npm install` again |
+| `npm install` fails on `sharp` | A proxy blocked its download | Use Codespaces or a hotspot |
+| Model download hangs (setup-check, Lab 3 or 4) | The network blocks `huggingface.co` | Use Codespaces or a hotspot and run `npm run setup-check` once |
+| Node version warning | Node older than 20 | Install Node 22 LTS |
 
 ## Lab-specific
 
 | Symptom | Lab | Fix |
 | --- | --- | --- |
-| `No recording found` | Lab 3 | Run `npm run make-audio` (Mac and Windows), or record `data/meeting_script.txt` on your phone and save it as `data/meeting.m4a` |
-| `Local Whisper needs a .wav file and ffmpeg-static isn't installed` | Lab 3 | Run `npm install ffmpeg-static` (it converts `.m4a`/`.mp3` to WAV), or save your recording as `.wav` |
-| Transcription is very slow | Lab 3 | Add `LOCAL_WHISPER_MODEL=Xenova/whisper-base` to `.env` (or `whisper-tiny`), or use `transcribe(file, "openai")` |
-| `make-audio` fails on Linux | Setup | Linux has no built-in voice. Record the script on your phone instead |
-| The web chat won't start: `EADDRINUSE` | Capstone | Port 3000 is busy. Run `PORT=3001 npm run app` (Windows PowerShell: `$env:PORT=3001; npm run app`) |
-| `ReferenceError: ... is not defined` in your own step | Any | A helper isn't imported. Add it to the `import { ... }` line at the top of the lab file |
-| Red squiggles in VS Code, but the step runs | Any | Fine: `tsx` runs the file even when the editor shows a type warning. Hover to see what it suggests |
+| `Not a file in data/` | Any | Use the sample tiles or 📎 attach: the app reads only files inside `data/` |
+| Transcription is very slow | 3, 4 | Set `LOCAL_WHISPER_MODEL=Xenova/whisper-base.en` (or `whisper-tiny.en`) in `.env` and restart `npm start` |
+| `Microphone not available` | 3 | Allow the microphone in the browser's address bar. In Codespaces, open the app in its own browser tab. Or attach a voice memo instead |
+| No sound from 🔊 Read aloud | 3 | Check the volume; some browsers need one click on the page first |
+| `Unsupported file type` | 4 | Add PDFs, PNG/JPG/WEBP images, or WAV/MP3/M4A/WEBM audio |
+| Redaction misses a value | 5 | OCR read it differently from your pattern. Look at the `found` list and adjust the regular expression |
+| `Protect is not ready` when clicking Evaluate | 5 | Evaluation needs both Read (Lab 2) and Protect (Lab 5) to be green |
 
-{% hint style="info" %}
-Still stuck after two tries? Raise your hand or pair with a neighbour. Don't lose more than five minutes to setup during a lab; you can follow along on the trainer's screen and catch up later.
-{% endhint %}
+> [!NOTE]
+> Still stuck after two tries? Raise your hand, pair with a neighbour, or run `npm run catchup -- N` and keep going. Your own version is kept as `skills/<name>.mine.ts.txt`.

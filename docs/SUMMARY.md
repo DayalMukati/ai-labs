@@ -4,23 +4,23 @@
 
 ## Getting started
 
-* [Setup (do this before Day 1)](getting-started/setup.md)
-* [Running the labs](getting-started/running-labs.md)
+* [Setup](getting-started/setup.md)
+* [How the labs work](getting-started/how-the-labs-work.md)
 
 ## Day 1
 
-* [Lab 1: Your first multimodal calls](labs/lab-1-multimodal-landscape.md)
-* [Lab 2: Invoices and charts you can trust](labs/lab-2-invoices-and-charts.md)
-* [Lab 3: From a recording to minutes](labs/lab-3-audio-to-minutes.md)
+* [Lab 1: See](labs/lab-1-see.md)
+* [Lab 2: Read](labs/lab-2-read.md)
+* [Lab 3: Listen](labs/lab-3-listen.md)
 
 ## Day 2
 
-* [Lab 4: Search images and a PDF](labs/lab-4-search-and-rag.md)
-* [Lab 5: Safety, privacy and evaluation](labs/lab-5-safety-and-evaluation.md)
-* [Capstone: A multimodal assistant](labs/capstone.md)
+* [Lab 4: Find](labs/lab-4-find.md)
+* [Lab 5: Protect](labs/lab-5-protect.md)
+* [Capstone: Combine](labs/capstone.md)
 
 ## Reference
 
-* [Helper functions cheat sheet](reference/cheat-sheet.md)
-* [Glossary](reference/glossary.md)
+* [Helper functions](reference/helpers.md)
 * [Troubleshooting](reference/troubleshooting.md)
+* [Glossary](reference/glossary.md)

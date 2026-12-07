@@ -1,140 +1,135 @@
-# Setup (do this before Day 1)
+# Setup
 
-**Time:** about 15 minutes, plus downloads. **When:** before Day 1, on good Wi-Fi.
+**Time:** about 10 minutes, plus a few minutes of downloads the first time.
 
-By the end of this page, `npm run lab0` prints a green tick for every check.
+By the end of this page the app is running and its header shows six skills, all locked. Pick **one** way to run it.
 
-{% hint style="warning" %}
-On a corporate laptop, the first run downloads about 1 GB of models from `huggingface.co`, and the labs call your AI provider's website. If your office network blocks these, do the setup at home or on a phone hotspot.
-{% endhint %}
-
-## Step 1: Check Node.js
-
-**Do:** open a terminal (on Windows, use *PowerShell*) and run:
-
-```bash
-node --version
-```
-
-**You should see:** `v20` or higher (`v22` is ideal).
-
-If the command isn't found, or the version is lower, install the **LTS** version from [nodejs.org](https://nodejs.org). Close and reopen the terminal afterwards.
-
-You also need a code editor. [VS Code](https://code.visualstudio.com) is a good choice: it understands TypeScript out of the box.
-
-## Step 2: Get the lab files
-
-**Do:** either clone the repository your trainer shared, or unzip `multimodal-ai-labs-node.zip` into a folder you can find easily (for example `Documents/multimodal-ai-labs`). Then move into it:
-
-```bash
-cd multimodal-ai-labs
-```
-
-**You should see** folders called `labs`, `data`, `common` and `capstone`, and a file called `package.json`, when you list the folder (`ls` on Mac/Linux, `dir` on Windows).
-
-## Step 3: Install the packages
-
-**Do:**
-
-```bash
-npm install
-```
-
-**You should see** an install that ends with `added ... packages`. It takes 1–3 minutes.
-
-{% hint style="info" %}
-There is no Python and nothing else to install. The PDF reader, image tools, local models and text reader (OCR) are all npm packages.
-{% endhint %}
-
-## Step 4: Add your API key
-
-You need a key for **one** AI provider. Your trainer may give you one; otherwise create your own:
-
-| Provider | Where to get a key | Variable name |
+| | Codespaces (recommended) | Your own laptop |
 | --- | --- | --- |
-| Anthropic (Claude) | console.anthropic.com | `ANTHROPIC_API_KEY` |
-| Google (Gemini) | aistudio.google.com | `GEMINI_API_KEY` |
-| OpenAI | platform.openai.com | `OPENAI_API_KEY` |
+| Install anything? | No. It runs in your browser | Node.js 20+ and a code editor |
+| Works on a locked-down office laptop? | Usually yes | Sometimes blocked |
+| Microphone for Lab 3 | Yes, through the browser | Yes |
 
-**Do:** copy the example settings file and open it in your editor:
+---
 
-{% tabs %}
-{% tab title="Mac / Linux" %}
-```bash
-cp .env.example .env
-```
-{% endtab %}
+## Option A: GitHub Codespaces
 
-{% tab title="Windows" %}
-```powershell
-copy .env.example .env
-```
-{% endtab %}
-{% endtabs %}
+### Step 1: Open a codespace
 
-Then set two lines, for example for Claude:
+**Do:** open the workshop repository on GitHub, click the green **Code** button, choose the **Codespaces** tab, then **Create codespace on main**.
+
+**You should see:** an editor (VS Code in your browser) open. In the terminal at the bottom, `npm install` runs by itself. Wait until it finishes and the prompt comes back (1–3 minutes).
+
+### Step 2: Add your API key
+
+When the codespace was created, a file called `.env` was made from `.env.example`. Open `.env` in the file list on the left and fill in **one** provider:
 
 ```
 LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=sk-ant-...your key...
 ```
 
-For Gemini use `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...`; for OpenAI use `LLM_PROVIDER=openai` and `OPENAI_API_KEY=...`.
+For Gemini use `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...`. For OpenAI use `LLM_PROVIDER=openai` and `OPENAI_API_KEY=...`.
 
-{% hint style="danger" %}
-Treat your key like a password. Never paste it into a lab file, a chat or a screenshot. It stays in `.env` only.
-{% endhint %}
+> [!TIP]
+> You can store the key as a Codespaces secret instead (GitHub → Settings → Codespaces → Secrets, name `ANTHROPIC_API_KEY`). Then you don't need to put it in `.env` at all.
 
-## Step 5: Create the meeting recording (for Lab 3)
+Go on to [Step 3: Check everything](#step-3-check-everything).
 
-The invoices, chart, whiteboard photo, PDF handbook and other sample files are already in `data/`. All of them are fictitious. Only the meeting audio needs to be made on your laptop.
+---
 
-{% tabs %}
-{% tab title="Mac / Windows" %}
+## Option B: your own laptop
+
+### Step 1: Check Node.js
+
+**Do:** open a terminal (PowerShell on Windows) and run:
+
 ```bash
-npm run make-audio
+node --version
 ```
-**You should see:** `Saved .../data/meeting.wav`. Your computer's built-in voice reads the script.
-{% endtab %}
 
-{% tab title="Linux (or if the command fails)" %}
-Record yourself reading `data/meeting_script.txt` on your phone (about 1 minute). Save it as `data/meeting.m4a` or `data/meeting.wav`.
-{% endtab %}
-{% endtabs %}
+**You should see:** `v20` or higher. If not, install the LTS version from [nodejs.org](https://nodejs.org) and reopen the terminal. Use [VS Code](https://code.visualstudio.com) as your editor.
 
-## Step 6: Run the setup check
+### Step 2: Get the files and install
+
+Clone the repository (or unzip the copy your trainer shared), then:
+
+```bash
+cd multimodal-assistant
+npm install
+```
+
+Then copy the settings file and fill in one provider, exactly as in Option A, Step 2:
+
+```bash
+cp .env.example .env        # Windows: copy .env.example .env
+```
+
+> [!WARNING]
+> Office networks sometimes block `huggingface.co` (where the local models download from) or the AI provider's website. If Step 3 fails on a download, use Codespaces or a phone hotspot.
+
+---
+
+## Step 3: Check everything
 
 **Do:**
 
 ```bash
-npm run lab0
+npm run setup-check
 ```
 
-New to running labs from the terminal? Read [Running the labs](running-labs.md) first: it takes 3 minutes.
+**You should see** a ✅ on every line:
 
-**You should see:**
+```
+Setup check · provider anthropic · model claude-sonnet-5-5
 
-| Step | Correct result |
-| --- | --- |
-| Banner | `Provider: anthropic \| model: claude-sonnet-5-5` (or your provider) |
-| 1 · API key | `✅ key found` |
-| 2 · A plain text call | `multimodal ready`, then `✅ text call works` |
-| 3 · An image call | A one-sentence description of the revenue chart, then `✅ vision call works` |
-| 4 · Sample files | `Missing: none` and `Audio: ✅ data/meeting.wav` |
-| 5 · Local models | `✅ embedding models cached` and `✅ local Whisper cached` (this takes a few minutes the first time) |
+✅ API key found (ANTHROPIC_API_KEY)
+   multimodal ready
+✅ text call works
+   The chart shows quarterly revenue rising ...
+✅ image call works
+✅ sample files present
+✅ meeting recording: data/meeting.wav
 
-{% hint style="success" %}
-**Checkpoint:** every step shows ✅. You're ready for Day 1.
-{% endhint %}
+Downloading local models for Labs 3 and 4 (about 1 GB the first time)…
+✅ embedding models (CLIP, MiniLM) cached
+✅ local Whisper cached
 
-## Stuck?
+All set. Start the app with: npm start
+```
 
-| Problem | Fix |
-| --- | --- |
-| `No API key found` | `.env` is missing or the key line is empty. Check the file name is exactly `.env` (not `.env.txt`) and it's in the main folder. |
-| `model not found` or a 404 error | The default model name may have changed. Add the current name to `.env`, for example `ANTHROPIC_MODEL=...`. Ask your trainer. |
-| `npm install` fails on `onnxruntime-node` | Check the `.npmrc` file is in the folder (it skips an optional GPU download), then run `npm install` again. |
-| Model download hangs | Your network blocks Hugging Face. Use a hotspot for Step 5 of `lab0` only. |
-| `'tsx' is not recognized` | `npm install` didn't finish. Run it again from the main folder. |
+The model downloads take a few minutes the first time only.
 
-More fixes are in [Troubleshooting](../reference/troubleshooting.md).
+> [!IMPORTANT]
+> **Checkpoint:** every line shows ✅. If one isn't, see [Troubleshooting](../reference/troubleshooting.md) or ask your trainer before the session starts.
+
+## Step 4: Start the app
+
+**Do:**
+
+```bash
+npm start
+```
+
+**You should see** in the terminal:
+
+```
+Multimodal assistant: open http://localhost:3000
+  · See      Lab 1     create skills/see.ts in Lab 1
+  · Read     Lab 2     create skills/invoice-schema.ts in Lab 2
+  · Listen   Lab 3     create skills/listen.ts in Lab 3
+  ...
+```
+
+Now open the app:
+
+- **Codespaces:** a pop-up offers **Open in Browser**. If you missed it, open the **PORTS** tab next to the terminal and click the globe icon on port 3000.
+- **Laptop:** open [http://localhost:3000](http://localhost:3000).
+
+**You should see** the chat app with a gallery of sample files and six grey skills in the header, each with a 🔒.
+
+![The app before Lab 1: every skill is locked](../images/app-locked.png)
+
+Leave `npm start` running for the whole workshop. Open a **second terminal** (the **+** in the terminal panel) for any other command.
+
+You're ready. Next: [How the labs work](how-the-labs-work.md).

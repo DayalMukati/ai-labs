@@ -35,4 +35,9 @@ Plain-language meanings, each with an everyday example.
 | **Redaction** | Blacking out personal data before it's shared. |
 | **Gold set** | Your answer key: real examples with the correct answers, used to score the model. |
 | **Latency** | How long you wait for a response. |
+| **Chunk** | One searchable piece of a file (a paragraph, a table, a figure, 30 seconds of audio) with its address. |
+| **Citation** | The address of the source behind a claim, like `policy_handbook.pdf p.1 (table)` or `meeting.wav @00:30`. |
+| **SigLIP** | A newer CLIP-style model; it puts pictures and words on the same map in a slightly different way. |
+| **C2PA / content credentials** | A signed label attached to a file saying how it was made and edited, including by AI. |
+| **SynthID** | An invisible watermark that some AI generators add to their images, audio and text. |
 | **Open-weight model** | A model you can download and run yourself, like owning a car instead of taking a taxi. |
