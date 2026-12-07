@@ -20,7 +20,17 @@ def indent(text):
     return "\n".join(("    " + l) if l.strip() else "" for l in text.strip("\n").split("\n"))
 
 
+ALERTS = {"NOTE": "note", "TIP": "tip", "IMPORTANT": 'success "Important"', "WARNING": "warning", "CAUTION": "danger"}
+
+
 def convert(md, slug=None):
+    # GitHub-style alerts:  > [!NOTE] ...  ->  !!! note
+    def alert(m):
+        body = re.sub(r"^> ?", "", m.group(2), flags=re.M)
+        return f"!!! {ALERTS[m.group(1)]}\n\n{indent(body)}\n"
+    md = re.sub(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*\n((?:>.*(?:\n|$))*)", alert, md, flags=re.M)
+    # Code fences labelled with a file:  ```ts full="skills/see.ts"  ->  ```ts title="skills/see.ts"
+    md = re.sub(r'^(\s*```\w+)\s+\w+="([^"]+)"[^\n]*$', r'\1 title="\2"', md, flags=re.M)
     # {% hint style="x" %} ... {% endhint %}  ->  !!! x
     md = re.sub(r'\{%\s*hint style="(\w+)"\s*%\}\n?(.*?)\n?\{%\s*endhint\s*%\}',
                 lambda m: f"!!! {m.group(1)}\n\n{indent(m.group(2))}\n", md, flags=re.S)
@@ -31,7 +41,7 @@ def convert(md, slug=None):
     md = re.sub(r"\{%\s*tabs\s*%\}(.*?)\{%\s*endtabs\s*%\}", tabs, md, flags=re.S)
     # <details><summary>s</summary> ... </details>  ->  ??? tip "s"
     md = re.sub(r"<details>\s*<summary>(.*?)</summary>\s*(.*?)\s*</details>",
-                lambda m: f'??? tip "{m.group(1).strip()}"\n\n{indent(m.group(2))}\n', md, flags=re.S)
+                lambda m: f'??? tip "{summary_md(m.group(1))}"\n\n{indent(m.group(2))}\n', md, flags=re.S)
     # GitBook keeps images in .gitbook/assets; MkDocs skips dot-folders
     md = md.replace(".gitbook/assets/", "assets/")
     md = re.sub(r"\]\((\.\./)*README\.md", lambda m: "](" + (m.group(1) or "") + "index.md", md)
@@ -57,6 +67,12 @@ def convert(md, slug=None):
         return "\n".join(out + ["</div>"])
     md = re.sub(r'<table data-view="cards">.*?</table>', cards, md, flags=re.S)
     return md
+
+
+def summary_md(html):
+    t = re.sub(r"</?(b|strong)>", "**", html.strip())
+    t = re.sub(r"</?code>", "`", t)
+    return re.sub(r"<[^>]+>", "", t).replace('"', "'")
 
 
 def front_matter(md):
@@ -118,8 +134,15 @@ def main():
                 rel = rel.with_name("index.md")
             (dest / rel).parent.mkdir(parents=True, exist_ok=True)
             (dest / rel).write_text(convert(front_matter(f.read_text()), slug))
-        if (src / ".gitbook" / "assets").exists():
-            shutil.copytree(src / ".gitbook" / "assets", dest / "assets")
+        for f in src.rglob("*"):
+            if f.is_file() and f.suffix != ".md":
+                rel = f.relative_to(src)
+                if rel.parts[:2] == (".gitbook", "assets"):     # GitBook's hidden asset folder
+                    rel = Path("assets", *rel.parts[2:])
+                elif rel.name.startswith(".") or any(p.startswith(".") for p in rel.parts):
+                    continue
+                (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dest / rel)
         nav.append({title: nav_from_summary(src, slug)})
     (docs / "assets").mkdir(exist_ok=True)
     (docs / "assets" / "extra.css").write_text(EXTRA_CSS)
@@ -254,12 +277,15 @@ body { -webkit-font-smoothing: antialiased; }
   box-shadow: none; font-size: .78rem; background: color-mix(in srgb, var(--tint) 8%, var(--md-default-bg-color)); }
 .md-typeset .admonition.info, .md-typeset .admonition.note { --tint: #3B82F6; }
 .md-typeset .admonition.success { --tint: #16A34A; }
+.md-typeset .admonition.note { --tint: #3B82F6; }
+.md-typeset .admonition.tip { --tint: #7C3AED; }
 .md-typeset .admonition.warning { --tint: #D97706; }
 .md-typeset .admonition.danger { --tint: #DC2626; }
 .md-typeset details.tip { --tint: #7C3AED; }
 .md-typeset .admonition-title, .md-typeset summary { background: transparent !important; font-weight: 600; color: var(--ink); }
 .md-typeset .admonition-title::before, .md-typeset summary::before { background-color: var(--tint) !important; }
 .md-typeset summary::after { color: var(--tint); }
+.md-typeset .admonition, .md-typeset details { border-left-color: var(--tint) !important; }
 
 /* GitBook-style tables often have an empty header row; hide it */
 .md-typeset table:not([class]) thead:not(:has(th:not(:empty))) { display: none; }
